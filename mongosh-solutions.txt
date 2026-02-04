@@ -1,0 +1,59 @@
+1)const booksModel=db.createcollection('books',{validator:{$jsonSchema:{
+  bsonType:"object",
+  required:["title"],
+  properties:{
+title:{    bsonType:"string"}
+  }
+}}})
+
+2) const booksModel=db.collection('books',{validator:{$jsonSchema:{
+  bsonType:"object",
+  required:["title"],
+  properties:{
+title:{    bsonType:"string"}
+  }
+}}})
+
+3)db.createCollection("logs",{capped:true,size:1048576})
+4)db.books.createIndex({title:1})
+5) db.books.insertOne({title:"book1",auther:"ali",year:"1937",genres:["fantasy","adventure"]})
+6)db.books.insertMany([
+  {title:"future",auther:"george orwell",year:"2020",genres:["science fiction"]},
+                     {title:"kill",auther:"harper lee",year:"1960",genres:["classic","fiction"]},
+                     {title:"brave",auther:"aldous huxley",year:"2006",genres:["dystoian","science fiction"]}
+])
+7)db.logs.insertOne({
+  book_id:"6981e52a87394432bc4625c1",
+  action:"borrowed"
+})
+8)db.books.updateOne(
+  { _id: ObjectId("6981e5694506e76d9f6776fc") },
+  { $set: { year: 2030 } }
+)
+9)db.books.findOne({title:"Brave New World"})
+10)db.books.find({year:{$gt:1990,$lt:2010}})
+11)db.books.find({genres:"science fiction"})
+12)
+13)db.books.find({year:{$type:"number"}})
+14)db.books.find({genres:{$not:{$in:["Horror","science fiction"]}}}))
+15)db.books.deleteMany({year:2000})
+16)db.books.aggregate([
+  {$match:{year:{$lt:2000}}},
+  {$sort:{year:-1}}
+])
+17)db.books.aggregate([
+  {$match:{year:{$gt:2000}}},
+  {$project:{title:1,auther:1,year:1,_id:0}}
+])
+18)db.books.aggregate([
+  {$project:{genres:1,title:1,_id:0}},
+  {$unwind:"$genres"}
+])
+19)  db.logs.aggregate([
+  {$lookup:{
+    from:"books",
+    localField:"book_id",
+    foreignField:"_id",
+    as:"book_details"
+  }}
+])
